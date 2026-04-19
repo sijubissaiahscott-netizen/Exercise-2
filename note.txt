@@ -1,0 +1,31 @@
+try:
+    message = input ("Enter a short message/note: ")
+    
+    with open("notes.txt", "w") as file:
+        file.write(message + "\n")
+    
+    print ("\nMessage saved succesfully")
+    
+except Exception as e:
+    print("Error while writing to a file:", e)
+    
+try:
+    with open("notes.txt", "r") as file:
+        print("\nCurrent file content:")
+        print(file.read())
+        
+except FileNotFoundError:
+    print("Error: File not found.")
+    
+try:
+    new_note = input("\nEnter new note to append: ")
+    
+    with open("notes.txt", "a") as file:
+        file.write(new_note + "\n")
+        
+    print("\nUpdate file content:")
+    with open("notes.txt" "r") as file:
+        print(file.read())
+        
+except Exception as e:
+    print("Error while appending to file", e)
